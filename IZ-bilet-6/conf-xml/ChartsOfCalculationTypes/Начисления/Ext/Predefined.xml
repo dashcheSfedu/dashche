@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<PredefinedData xmlns="http://v8.1c.ru/8.3/xcf/predef" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CalculationTypePredefinedItems" version="2.21">
+	<Item id="072728f3-d418-4927-a366-9a2c41607059">
+		<Name>НадбавкаЗаВыручку</Name>
+		<Code>00002</Code>
+		<Description>Надбавка за выручку</Description>
+		<ActionPeriodIsBase>false</ActionPeriodIsBase>
+	</Item>
+	<Item id="e26e5180-b986-404b-b79a-c84dfffea495">
+		<Name>Отпуск</Name>
+		<Code>00003</Code>
+		<Description>Отпуск</Description>
+		<ActionPeriodIsBase>false</ActionPeriodIsBase>
+	</Item>
+	<Item id="e3ceb084-1805-4916-b78e-7152254317fc">
+		<Name>ФиксированнаяВыплата</Name>
+		<Code>00001</Code>
+		<Description>Фиксированная выплата</Description>
+		<ActionPeriodIsBase>false</ActionPeriodIsBase>
+	</Item>
+</PredefinedData>

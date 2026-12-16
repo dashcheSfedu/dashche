@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>Данные</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектПерерасчета</dataPath>
+			<field>ОбъектПерерасчета</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерСтроки</dataPath>
+			<field>НомерСтроки</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>9</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Период</dataPath>
+			<field>Период</field>
+			<valueType>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сотрудник</dataPath>
+			<field>Сотрудник</field>
+			<valueType>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d5p1:CatalogRef.Сотрудники</v8:Type>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Автомобиль</dataPath>
+			<field>Автомобиль</field>
+			<valueType>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d5p1:CatalogRef.Автомобили</v8:Type>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРасчета</dataPath>
+			<field>ВидРасчета</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Начислено</dataPath>
+			<field>Начислено</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>БазаПриРасчете</dataPath>
+			<field>БазаПриРасчете</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТекущаяБаза</dataPath>
+			<field>ТекущаяБаза</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Причина</dataPath>
+			<field>Причина</field>
+			<valueType>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>150</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</valueType>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+ Начисления.Регистратор КАК Документ,
+ Начисления.НомерСтроки КАК НомерСтроки,
+ Начисления.ПериодРегистрации КАК Период,
+ Начисления.Сотрудник КАК Сотрудник,
+ Начисления.Автомобиль КАК Автомобиль,
+ Начисления.ВидРасчета КАК ВидРасчета,
+ Начисления.Результат КАК Результат,
+ Начисления.БазаРасчета КАК ПрежняяБаза,
+ Начисления.ПримененныйПроцент КАК ПрежнийПроцент,
+ Начисления.БазаЗафиксирована КАК БазаЗафиксирована
+ПОМЕСТИТЬ Проверяемые
+ИЗ РегистрРасчета.НачисленияЗарплаты КАК Начисления
+ГДЕ Начисления.Активность И Начисления.ВидРасчета В
+ (ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.НадбавкаЗаВыручку), ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.Отпуск))
+;
+ВЫБРАТЬ
+ Проверяемые.Документ КАК Документ,
+ Проверяемые.НомерСтроки КАК НомерСтроки,
+ ЕСТЬNULL(СУММА(Выручка.Сумма), 0) КАК Выручка
+ПОМЕСТИТЬ АктуальнаяВыручка
+ИЗ Проверяемые КАК Проверяемые
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ОплатыПассажиров КАК Выручка
+ ПО Выручка.Сотрудник = Проверяемые.Сотрудник
+ И Выручка.Активность
+ И Выручка.Период &gt;= ДОБАВИТЬКДАТЕ(Проверяемые.Период, МЕСЯЦ, -1)
+ И Выручка.Период &lt; Проверяемые.Период
+ГДЕ Проверяемые.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.НадбавкаЗаВыручку)
+СГРУППИРОВАТЬ ПО Проверяемые.Документ, Проверяемые.НомерСтроки
+;
+ВЫБРАТЬ
+ Проверяемые.Документ КАК Документ,
+ Проверяемые.НомерСтроки КАК НомерСтроки,
+ ЕСТЬNULL(СУММА(База.Результат), 0) КАК Сумма
+ПОМЕСТИТЬ АктуальнаяБазаОтпуска
+ИЗ Проверяемые КАК Проверяемые
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрРасчета.НачисленияЗарплаты КАК База
+ ПО База.Сотрудник = Проверяемые.Сотрудник
+ И База.Активность
+ И База.ПериодРегистрации &gt;= ДОБАВИТЬКДАТЕ(Проверяемые.Период, МЕСЯЦ, -3)
+ И База.ПериодРегистрации &lt; Проверяемые.Период
+ГДЕ Проверяемые.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.Отпуск)
+СГРУППИРОВАТЬ ПО Проверяемые.Документ, Проверяемые.НомерСтроки
+;
+ВЫБРАТЬ
+ Проверяемые.Документ КАК Документ,
+ Проверяемые.НомерСтроки КАК НомерСтроки,
+ МАКСИМУМ(Параметры.Период) КАК ПериодПараметров
+ПОМЕСТИТЬ ПериодПараметров
+ИЗ Проверяемые КАК Проверяемые
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПараметрыОплатыТруда КАК Параметры
+ ПО Параметры.Период &lt;= КОНЕЦПЕРИОДА(Проверяемые.Период, МЕСЯЦ)
+ГДЕ Проверяемые.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.НадбавкаЗаВыручку)
+СГРУППИРОВАТЬ ПО Проверяемые.Документ, Проверяемые.НомерСтроки
+;
+ВЫБРАТЬ
+ Проверяемые.Документ КАК ОбъектПерерасчета,
+ Проверяемые.НомерСтроки КАК НомерСтроки,
+ Проверяемые.Период КАК Период,
+ Проверяемые.Сотрудник КАК Сотрудник,
+ Проверяемые.Автомобиль КАК Автомобиль,
+ Проверяемые.ВидРасчета КАК ВидРасчета,
+ Проверяемые.Результат КАК Начислено,
+ Проверяемые.ПрежняяБаза КАК БазаПриРасчете,
+ ВЫБОР КОГДА Проверяемые.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.Отпуск)
+  ТОГДА ЕСТЬNULL(АктуальнаяБазаОтпуска.Сумма, 0) ИНАЧЕ ЕСТЬNULL(АктуальнаяВыручка.Выручка, 0) КОНЕЦ КАК ТекущаяБаза,
+ ВЫБОР
+  КОГДА НЕ Проверяемые.БазаЗафиксирована ТОГДА "Нет сохраненной базы расчета"
+  КОГДА Проверяемые.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.Отпуск) ТОГДА "Изменилась сумма начислений за предыдущие три месяца"
+  КОГДА Параметры.Период ЕСТЬ NULL ТОГДА "Не найдены параметры оплаты труда"
+  КОГДА Проверяемые.ПрежняяБаза &lt;&gt; ЕСТЬNULL(АктуальнаяВыручка.Выручка, 0) И Проверяемые.ПрежнийПроцент &lt;&gt; Параметры.ПроцентНадбавки ТОГДА "Изменились выручка и процент надбавки"
+  КОГДА Проверяемые.ПрежняяБаза &lt;&gt; ЕСТЬNULL(АктуальнаяВыручка.Выручка, 0) ТОГДА "Изменилась выручка за предыдущий месяц"
+  ИНАЧЕ "Изменился процент надбавки" КОНЕЦ КАК Причина
+ИЗ Проверяемые КАК Проверяемые
+ ЛЕВОЕ СОЕДИНЕНИЕ АктуальнаяВыручка КАК АктуальнаяВыручка
+ ПО АктуальнаяВыручка.Документ = Проверяемые.Документ И АктуальнаяВыручка.НомерСтроки = Проверяемые.НомерСтроки
+ ЛЕВОЕ СОЕДИНЕНИЕ АктуальнаяБазаОтпуска КАК АктуальнаяБазаОтпуска
+ ПО АктуальнаяБазаОтпуска.Документ = Проверяемые.Документ И АктуальнаяБазаОтпуска.НомерСтроки = Проверяемые.НомерСтроки
+ЛЕВОЕ СОЕДИНЕНИЕ ПериодПараметров КАК ТаблицаПериодов
+ПО ТаблицаПериодов.Документ = Проверяемые.Документ
+    И ТаблицаПериодов.НомерСтроки = Проверяемые.НомерСтроки
+ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПараметрыОплатыТруда КАК Параметры
+ПО Параметры.Период = ТаблицаПериодов.ПериодПараметров
+ГДЕ НЕ Проверяемые.БазаЗафиксирована
+ ИЛИ (Проверяемые.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.Отпуск)
+  И Проверяемые.ПрежняяБаза &lt;&gt; ЕСТЬNULL(АктуальнаяБазаОтпуска.Сумма, 0))
+ ИЛИ (Проверяемые.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.НадбавкаЗаВыручку)
+  И (Параметры.Период ЕСТЬ NULL ИЛИ Проверяемые.ПрежняяБаза &lt;&gt; ЕСТЬNULL(АктуальнаяВыручка.Выручка, 0)
+   ИЛИ Проверяемые.ПрежнийПроцент &lt;&gt; ЕСТЬNULL(Параметры.ПроцентНадбавки, 0)))
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ
+ Начисления.Регистратор,
+ Начисления.НомерСтроки,
+ Начисления.ПериодРегистрации,
+ Начисления.Сотрудник,
+ Начисления.Автомобиль,
+ Начисления.ВидРасчета,
+ Начисления.Результат,
+ Начисления.БазаРасчета,
+ Начисления.БазаРасчета,
+ Метки.Причина
+ИЗ РегистрСведений.МеткиПерерасчета КАК Метки
+ ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрРасчета.НачисленияЗарплаты КАК Начисления
+ ПО Начисления.Регистратор = Метки.ДокументНачисления
+ И Начисления.НомерСтроки = Метки.СтрокаНачисления
+ГДЕ Метки.ТребуетПроверки И Начисления.Активность
+</query>
+	</dataSet>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Основной</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектПерерасчета</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерСтроки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Период</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сотрудник</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Автомобиль</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРасчета</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Начислено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>БазаПриРасчете</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ТекущаяБаза</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Причина</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

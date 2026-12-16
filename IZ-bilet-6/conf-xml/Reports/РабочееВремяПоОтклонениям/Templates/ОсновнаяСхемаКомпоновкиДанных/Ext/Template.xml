@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>Данные</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Месяц</dataPath>
+			<field>Месяц</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<valueType>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сотрудник</dataPath>
+			<field>Сотрудник</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<valueType>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d5p1:CatalogRef.Сотрудники</v8:Type>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Автомобиль</dataPath>
+			<field>Автомобиль</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<valueType>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d5p1:CatalogRef.Автомобили</v8:Type>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПланДней</dataPath>
+			<field>ПланДней</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>9</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДниОтпуска</dataPath>
+			<field>ДниОтпуска</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>9</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Отработано</dataPath>
+			<field>Отработано</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>9</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейБезГрафика</dataPath>
+			<field>ДнейБезГрафика</field>
+			<valueType>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>9</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</valueType>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ 0 КАК Цифра
+ПОМЕСТИТЬ Цифры
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 1
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 2
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 3
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 4
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 5
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 6
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 7
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 8
+ОБЪЕДИНИТЬ ВСЕ
+ВЫБРАТЬ 9
+;
+ВЫБРАТЬ ДОБАВИТЬКДАТЕ(&amp;ДатаНачала, ДЕНЬ, Ед.Цифра + Дес.Цифра * 10 + Сот.Цифра * 100 + Тысячи.Цифра * 1000) КАК День
+ПОМЕСТИТЬ Даты
+ИЗ Цифры КАК Ед
+ ВНУТРЕННЕЕ СОЕДИНЕНИЕ Цифры КАК Дес ПО ИСТИНА
+ ВНУТРЕННЕЕ СОЕДИНЕНИЕ Цифры КАК Сот ПО ИСТИНА
+ ВНУТРЕННЕЕ СОЕДИНЕНИЕ Цифры КАК Тысячи ПО ИСТИНА
+ГДЕ ДОБАВИТЬКДАТЕ(&amp;ДатаНачала, ДЕНЬ, Ед.Цифра + Дес.Цифра * 10 + Сот.Цифра * 100 + Тысячи.Цифра * 1000) &lt;= &amp;ДатаОкончания
+;
+ВЫБРАТЬ Сотрудники.Ссылка КАК Сотрудник, Даты.День КАК День,
+ МАКСИМУМ(Назначение.Период) КАК ПериодНазначения
+ПОМЕСТИТЬ ДатыНазначений
+ИЗ Справочник.Сотрудники КАК Сотрудники
+ ВНУТРЕННЕЕ СОЕДИНЕНИЕ Даты КАК Даты ПО ИСТИНА
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.АвтомобилиСотрудников КАК Назначение
+ ПО Назначение.Сотрудник = Сотрудники.Ссылка И Назначение.Период &lt;= Даты.День
+ГДЕ НЕ Сотрудники.ПометкаУдаления
+СГРУППИРОВАТЬ ПО Сотрудники.Ссылка, Даты.День
+;
+ВЫБРАТЬ ДатыНазначений.Сотрудник КАК Сотрудник, ДатыНазначений.День КАК День,
+ Назначение.Автомобиль КАК Автомобиль, МАКСИМУМ(НазначениеГрафика.Период) КАК ПериодГрафика
+ПОМЕСТИТЬ ДатыГрафиков
+ИЗ ДатыНазначений КАК ДатыНазначений
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.АвтомобилиСотрудников КАК Назначение
+ ПО Назначение.Сотрудник = ДатыНазначений.Сотрудник И Назначение.Период = ДатыНазначений.ПериодНазначения
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГрафикиАвтомобилей КАК НазначениеГрафика
+ ПО НазначениеГрафика.Автомобиль = Назначение.Автомобиль И НазначениеГрафика.Период &lt;= ДатыНазначений.День
+СГРУППИРОВАТЬ ПО ДатыНазначений.Сотрудник, ДатыНазначений.День, Назначение.Автомобиль
+;
+ВЫБРАТЬ
+ НачалоПериода(ДатыГрафиков.День, МЕСЯЦ) КАК Месяц,
+ ДатыГрафиков.Сотрудник КАК Сотрудник,
+ ДатыГрафиков.Автомобиль КАК Автомобиль,
+ СУММА(ВЫБОР КОГДА ДниРаботы.РабочийДень = ИСТИНА ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК ПланДней,
+ СУММА(ВЫБОР КОГДА ДниРаботы.РабочийДень = ИСТИНА И Отпуска.Регистратор ЕСТЬ НЕ NULL ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК ДниОтпуска,
+ СУММА(ВЫБОР КОГДА ДниРаботы.РабочийДень = ИСТИНА И Отпуска.Регистратор ЕСТЬ NULL ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Отработано,
+ СУММА(ВЫБОР КОГДА ДниРаботы.ДатаГрафика ЕСТЬ NULL ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК ДнейБезГрафика
+ИЗ ДатыГрафиков КАК ДатыГрафиков
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГрафикиАвтомобилей КАК НазначениеГрафика
+ ПО НазначениеГрафика.Автомобиль = ДатыГрафиков.Автомобиль И НазначениеГрафика.Период = ДатыГрафиков.ПериодГрафика
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДниГрафиковРаботы КАК ДниРаботы
+ ПО ДниРаботы.График = НазначениеГрафика.График И ДниРаботы.ДатаГрафика = ДатыГрафиков.День
+ ЛЕВОЕ СОЕДИНЕНИЕ РегистрРасчета.НачисленияЗарплаты КАК Отпуска
+ ПО Отпуска.Сотрудник = ДатыГрафиков.Сотрудник И Отпуска.Активность
+ И Отпуска.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.Начисления.Отпуск)
+ И Отпуска.ПериодДействияНачало &lt;= ДатыГрафиков.День
+ И Отпуска.ПериодДействияКонец &gt;= ДатыГрафиков.День
+СГРУППИРОВАТЬ ПО НачалоПериода(ДатыГрафиков.День, МЕСЯЦ), ДатыГрафиков.Сотрудник, ДатыГрафиков.Автомобиль</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ПланДней</dataPath>
+		<expression>Сумма(ПланДней)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ДниОтпуска</dataPath>
+		<expression>Сумма(ДниОтпуска)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Отработано</dataPath>
+		<expression>Сумма(Отработано)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ДнейБезГрафика</dataPath>
+		<expression>Сумма(ДнейБезГрафика)</expression>
+	</totalField>
+	<parameter>
+		<name>ДатаНачала</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ДатаОкончания</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Основной</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Месяц</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сотрудник</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Автомобиль</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПланДней</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДниОтпуска</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Отработано</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДнейБезГрафика</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ДатаНачала</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>d6a4e480-8c4a-4409-a9f9-1c76cd90c977</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ДатаОкончания</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>1d6ee3a9-bca8-4cda-93e2-98d732d817fa</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Месяц</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
